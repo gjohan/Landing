@@ -1,1 +1,1624 @@
 
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinces Travel — Bienvenido a Vinces, París Chiquito</title>
+  <meta name="description" content="Descubre Vinces, Los Ríos, Ecuador. Alojamientos frente al río, haciendas cacaoteras, Malecón Eloy Alfaro, gastronomía montubia y el auténtico París Chiquito." />
+
+  <!-- Google Fonts: Urbanist & Gilda Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --peach: #f7d9c6;
+      --peach-mid: #fbe7da;
+      --peach-end: #fdf0e7;
+      --ink: #1d1a1c;
+      --muted: #5c5156;
+      --light: #8a7f83;
+      --orange: #f39419;
+      --orange-hover: #df820c;
+      --green-booked: #1b9e5a;
+      --star: #f7c325;
+      --heart: #ff4d5e;
+      --nav-h: 74px;
+      --side-pad: clamp(20px, 8.5vw, 150px);
+      --ease: cubic-bezier(.65,0,.35,1);
+      --out: cubic-bezier(.16,1,.3,1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--peach);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Urbanist', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(
+        180deg,
+        #f7d9c6 0,
+        #f7d9c6 115vh,
+        #fbe7da 175vh,
+        #fdf0e7 100%
+      );
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    /* Hide native cursor ONLY on desktop devices with hover + fine pointer */
+    @media (hover: hover) and (pointer: fine) {
+      *, *::before, *::after { cursor: none !important; }
+    }
+
+    /* ========== CUSTOM CURSOR ========== */
+    .cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 26px; height: 26px;
+      margin: -13px 0 0 -13px;
+      border-radius: 50%;
+      background: rgba(72, 62, 68, .55);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width .25s var(--out), height .25s var(--out), margin .25s var(--out),
+                  background .25s var(--out), border .2s var(--out);
+      will-change: transform;
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor { display: block; }
+    }
+    .cursor.hover {
+      width: 38px; height: 38px;
+      margin: -19px 0 0 -19px;
+      background: rgba(72, 62, 68, .35);
+    }
+    .cursor.down {
+      width: 44px; height: 44px;
+      margin: -22px 0 0 -22px;
+      background: transparent;
+      border: 5px solid rgba(20, 16, 18, .9);
+    }
+    body.rec-mode .cursor { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+    body.rec-mode .cursor.hover { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+    body.rec-mode .cursor.down { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-width: 7px; }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      padding: 0 var(--side-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      background: transparent;
+      color: rgba(255,255,255,.94);
+      border-bottom: 1px solid rgba(255,255,255,.28);
+      transition: background .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease), backdrop-filter .45s var(--ease);
+    }
+    .navbar.solid {
+      background: rgba(247, 217, 198, .88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink);
+      border-bottom-color: rgba(29,26,28,.08);
+    }
+
+    .nav-left { display: flex; align-items: center; }
+    .nav-logo {
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 300;
+      font-size: 26px;
+      letter-spacing: -.01em;
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .nav-divider {
+      width: 1px;
+      height: 36px;
+      background: currentColor;
+      opacity: .42;
+      margin: 0 22px;
+    }
+    .nav-visitors {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: .02em;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .nav-link {
+      position: relative;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .35s var(--ease);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px 6px 11px;
+      border-radius: 9px;
+      border: 1.5px solid currentColor;
+      background: transparent;
+      color: inherit;
+    }
+    .nav-avatar {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-avatar svg { color: var(--peach); }
+    .navbar:not(.solid) .nav-avatar svg { color: #3a3036; }
+
+    /* Mobile nav drawer */
+    .mobile-menu {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(247, 217, 198, .96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(29,26,28,.1);
+      padding: 16px var(--side-pad) 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .35s var(--out), opacity .35s var(--out);
+    }
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(29,26,28,.08);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ========== HERO (1. INICIO) ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+      background: #c9a69b;
+    }
+
+    .slide-stack {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .slide.active { opacity: 1; z-index: 2; }
+    .slide.incoming { opacity: 1; z-index: 3; }
+
+    .slide-photo {
+      position: absolute;
+      inset: -3%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.04) translate3d(0,0,0);
+      will-change: transform;
+    }
+
+    /* Fallback clip-path support when mask-image is not supported or stalled */
+    .slide.wipe-clip {
+      clip-path: var(--wipe-clip, inset(0 0 0 0));
+    }
+
+    .slide-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(84,64,74,.48) 0%, rgba(84,64,74,.14) 30%, rgba(29,26,28,.12) 100%);
+      pointer-events: none;
+    }
+
+    /* Giant frosted gradient-faded titles */
+    .slide-title {
+      position: absolute;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: .92;
+      white-space: nowrap;
+      letter-spacing: -.025em;
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+    }
+    .slide-title.t1 {
+      font-size: clamp(36px, 7.6vw, 128px);
+      left: 3vw;
+      top: calc(var(--nav-h) + 4vh);
+    }
+    .slide-title.t2 {
+      font-size: clamp(34px, 6.2vw, 108px);
+      left: 3vw;
+      top: calc(var(--nav-h) + 4vh);
+    }
+    .slide-title.t3 {
+      font-size: clamp(44px, 9.2vw, 152px);
+      left: 6vw;
+      top: calc(var(--nav-h) + 5vh);
+      line-height: .94;
+    }
+    .title-line { display: block; overflow: hidden; padding-bottom: .06em; }
+    .title-word {
+      display: inline-block;
+      background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.88) 40%, rgba(255,255,255,.22) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transform: translateY(105%);
+      transition: transform 1.05s var(--out);
+      margin-right: .18em;
+    }
+    .title-word:last-child { margin-right: 0; }
+    .hero.intro-ready .slide.active .title-word,
+    .slide.incoming .title-word {
+      transform: translateY(0%);
+    }
+
+    /* Mist wipe band */
+    .mist-band {
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      width: 34vw;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(12px);
+      background: radial-gradient(ellipse at center, rgba(255,236,226,.82) 0%, rgba(255,230,218,.45) 45%, rgba(255,230,218,0) 78%);
+      will-change: transform, opacity;
+    }
+
+    /* Volumetric Clouds */
+    .clouds-bottom {
+      position: absolute;
+      left: -4%; right: -4%;
+      bottom: -6%;
+      height: 76%;
+      z-index: 7;
+      pointer-events: none;
+      will-change: transform;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 24%, #000 44%, #000 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 24%, #000 44%, #000 100%);
+    }
+    .cloud-layer {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: screen;
+      background-repeat: no-repeat;
+      will-change: transform;
+    }
+    .cloud-front {
+      background:
+        radial-gradient(46% 52% at 14% 78%, rgba(255,250,246,.82) 0%, rgba(255,245,238,.45) 42%, transparent 74%),
+        radial-gradient(40% 48% at 38% 84%, rgba(255,252,248,.88) 0%, rgba(255,242,232,.46) 46%, transparent 76%),
+        radial-gradient(48% 58% at 64% 76%, rgba(255,248,242,.80) 0%, rgba(255,238,228,.40) 45%, transparent 74%),
+        radial-gradient(44% 52% at 88% 82%, rgba(255,250,246,.84) 0%, rgba(255,242,234,.42) 44%, transparent 74%);
+      filter: blur(18px);
+      animation: driftFront 26s ease-in-out infinite alternate;
+    }
+    .cloud-back {
+      opacity: .85;
+      transform: scaleX(-1);
+      background:
+        radial-gradient(50% 60% at 22% 68%, rgba(255,242,235,.68) 0%, rgba(255,236,226,.3) 48%, transparent 76%),
+        radial-gradient(52% 62% at 52% 72%, rgba(255,246,240,.72) 0%, rgba(255,236,226,.32) 46%, transparent 78%),
+        radial-gradient(46% 54% at 80% 66%, rgba(255,244,238,.66) 0%, rgba(255,236,226,.28) 48%, transparent 74%);
+      filter: blur(26px);
+      animation: driftBack 34s ease-in-out infinite alternate;
+    }
+    @keyframes driftFront {
+      0% { transform: translateX(-2.5%); }
+      100% { transform: translateX(2.5%); }
+    }
+    @keyframes driftBack {
+      0% { transform: scaleX(-1) translate(-3%, 2%); }
+      100% { transform: scaleX(-1) translate(3%, -2%); }
+    }
+
+    .clouds-top {
+      position: absolute;
+      left: -6%; right: -6%;
+      top: -28%;
+      height: 78%;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(46% 50% at 24% 38%, rgba(255,248,242,.72) 0%, transparent 72%),
+        radial-gradient(50% 56% at 62% 34%, rgba(255,248,242,.76) 0%, transparent 74%),
+        radial-gradient(40% 48% at 86% 42%, rgba(255,244,236,.68) 0%, transparent 72%);
+      filter: blur(22px);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+      will-change: opacity, transform;
+    }
+
+    .hero-bottom-fade {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 44%;
+      z-index: 8;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(247,217,198,0) 0%,
+        rgba(247,217,198,.45) 45%,
+        rgba(247,217,198,.92) 82%,
+        #f7d9c6 100%
+      );
+    }
+
+    /* ========== RIGHT RAIL: THUMBNAILS + RINGS + CAPTION ========== */
+    .rail {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.6px solid rgba(255,255,255,.5);
+      pointer-events: none;
+      opacity: 0;
+      transition: top .9s var(--ease), left .9s var(--ease), width .9s var(--ease), height .9s var(--ease), opacity .8s var(--out);
+    }
+    .hero.intro-ready .ring { opacity: 1; }
+
+    .thumb-btn {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.92);
+      box-shadow: 0 10px 26px rgba(60,30,30,.28);
+      background-size: cover;
+      background-position: center;
+      pointer-events: auto;
+      transform: scale(0);
+      transition: top .9s var(--ease), left .9s var(--ease), width .9s var(--ease), height .9s var(--ease),
+                  transform .65s var(--out), box-shadow .3s var(--ease);
+      outline: none;
+      overflow: visible;
+    }
+    .hero.intro-ready .thumb-btn { transform: scale(1); }
+    .thumb-btn:hover {
+      transform: scale(1.07) !important;
+      box-shadow: 0 14px 32px rgba(60,30,30,.36);
+    }
+    .thumb-btn.active::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.55);
+      pointer-events: none;
+    }
+
+    .rail-connector {
+      position: absolute;
+      height: 3px;
+      border-radius: 2px;
+      background: #fff;
+      transform-origin: right center;
+      transform: scaleX(0);
+      transition: transform .55s var(--ease), top .6s var(--ease), left .6s var(--ease);
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .rail-connector.show { transform: scaleX(1); }
+
+    .rail-caption {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+      text-align: right;
+      pointer-events: none;
+    }
+    .caption-text {
+      max-width: 250px;
+      clip-path: inset(0 0 0 100%);
+      transition: clip-path .85s var(--out);
+    }
+    .rail-caption.show .caption-text { clip-path: inset(0 0 0 0); }
+
+    .caption-text h3 {
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 300;
+      font-size: clamp(24px, 2.5vw, 38px);
+      line-height: 1.08;
+      text-shadow: 0 4px 18px rgba(45,25,30,.45);
+      margin-bottom: 6px;
+    }
+    .caption-text p {
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.45;
+      opacity: .92;
+      text-shadow: 0 2px 12px rgba(45,25,30,.45);
+    }
+    .caption-bar {
+      width: 3px;
+      height: max(80px, 6.2vw);
+      background: #fff;
+      border-radius: 2px;
+      transform-origin: top center;
+      transform: scaleY(0);
+      transition: transform .6s var(--out);
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+      flex-shrink: 0;
+    }
+    .rail-caption.show .caption-bar { transform: scaleY(1); }
+
+    /* ========== EDITORIAL SECTIONS (LUGARES, GASTRONOMÍA, CONTACTO) ========== */
+    .editorial-section {
+      position: relative;
+      z-index: 10;
+      padding: 88px var(--side-pad);
+      scroll-margin-top: var(--nav-h);
+    }
+    .editorial-section.first-after-hero {
+      margin-top: -11vh;
+      padding-top: 48px;
+      background: transparent;
+      border-top: none;
+    }
+    .editorial-section.alt-bg {
+      background: rgba(255, 255, 255, .45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(29,26,28,.06);
+      border-bottom: 1px solid rgba(29,26,28,.06);
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .section-heading {
+      font-family: 'Gilda Display', serif;
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .section-subtitle {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 640px;
+      margin-top: 8px;
+    }
+
+    /* Attractions Grid (#lugares) */
+    .attractions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(18px, 2.4vw, 30px);
+      margin-top: 38px;
+    }
+    .attraction-card {
+      background: rgba(255,255,255,.9);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(110,60,50,.10);
+      border: 1px solid rgba(255,255,255,.8);
+      display: flex;
+      flex-direction: column;
+      transition: transform .4s var(--out), box-shadow .4s var(--out);
+    }
+    .attraction-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 46px rgba(110,60,50,.16);
+    }
+    .attraction-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #e5cfc3;
+    }
+    .attraction-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .9s var(--out);
+    }
+    .attraction-card:hover .attraction-img-wrap img { transform: scale(1.06); }
+    .attraction-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .attraction-body h3 {
+      font-family: 'Gilda Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .attraction-body p {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .attraction-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(29,26,28,.08);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .attraction-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .attraction-meta svg { color: var(--orange); flex-shrink: 0; }
+    .attraction-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .carousel-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.3px solid rgba(29,26,28,.22);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .2s var(--out);
+    }
+    .carousel-jump-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* Gastronomy Grid (#gastronomia) */
+    .gastro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 2vw, 26px);
+      margin-top: 38px;
+    }
+    .dish-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(110,60,50,.09);
+      border: 1px solid #f2e4dc;
+      transition: transform .4s var(--out), box-shadow .4s var(--out);
+    }
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(110,60,50,.15);
+    }
+    .dish-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #e5cfc3;
+    }
+    .dish-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .9s var(--out);
+    }
+    .dish-card:hover .dish-img-wrap img { transform: scale(1.06); }
+    .dish-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(6px);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .dish-body { padding: 18px 20px 22px; }
+    .dish-body h3 {
+      font-family: 'Gilda Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .dish-body p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Contact / Reservations Section (#contacto) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(28px, 4vw, 60px);
+      align-items: start;
+      margin-top: 38px;
+    }
+    .contact-info-card {
+      background: rgba(255,255,255,.86);
+      border-radius: 22px;
+      padding: clamp(24px, 3vw, 36px);
+      box-shadow: 0 14px 36px rgba(110,60,50,.09);
+      border: 1px solid rgba(255,255,255,.85);
+    }
+    .contact-info-card h3 {
+      font-family: 'Gilda Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .contact-info-card > p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .info-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--peach);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .info-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .booking-note {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fbe7da;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .contact-form-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: clamp(24px, 3vw, 38px);
+      box-shadow: 0 18px 46px rgba(110,60,50,.12);
+      border: 1px solid #f0e3dc;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.4px solid #e4d7cf;
+      background: #fdf9f6;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--orange);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(243,148,25,.16);
+    }
+    textarea.form-control { resize: vertical; min-height: 120px; }
+    .form-submit {
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--orange);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background .25s var(--ease), transform .2s var(--out);
+    }
+    .form-submit:hover { background: var(--orange-hover); transform: translateY(-1px); }
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+    .form-feedback.show { display: block; animation: fadeUp .35s var(--out); }
+    .form-feedback.ok { background: #e6f7ee; color: #166534; border: 1px solid #bbf7d0; }
+    .form-feedback.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px var(--side-pad) 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid rgba(29,26,28,.08);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-brand { font-family: 'Gilda Display', serif; font-size: 20px; color: var(--ink); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1100px) {
+      .nav-center, .nav-divider, .nav-visitors { display: none; }
+      .gastro-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .attractions-grid, .gastro-grid, .form-row { grid-template-columns: 1fr; }
+      .slide-title.t1 { font-size: 12vw; white-space: normal; max-width: 82vw; }
+      .slide-title.t2 { font-size: 10.5vw; white-space: normal; max-width: 82vw; }
+      .slide-title.t3 { font-size: 13vw; left: 5vw; }
+      .rail-connector, .rail-caption { display: none; }
+
+      .search-wrap { bottom: 16vh; width: calc(100% - 28px); }
+      .search-bar {
+        height: auto;
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+        border-radius: 20px;
+      }
+      .s-field { height: 58px; padding: 0 12px; }
+      .s-label { font-size: 15px; }
+      .s-sub { font-size: 11.5px; padding-left: 22px; }
+      .s-send {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 44px;
+        margin: 4px 0 0;
+      }
+      .cal-popover, .guests-popover { left: 0; right: 0; width: 100%; }
+
+      .editorial-section.first-after-hero { margin-top: -6vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor (Desktop only) -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <button class="nav-logo" id="logoBtn" type="button" aria-label="Volver al inicio de Vinces Travel">Vinces Travel</button>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <button class="nav-visitors" type="button">
+        Los Ríos, Ecuador
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav-center" aria-label="Navegación principal">
+      <a href="#inicio" class="nav-link">Inicio</a>
+      <a href="#lugares-interes" class="nav-link">Lugares de interés</a>
+      <a href="#gastronomia" class="nav-link">Gastronomía</a>
+      <a href="#contacto" class="nav-link">Contacto</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="nav-pill" id="menuToggleBtn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <span class="nav-avatar">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2.2-8 4.8V20h16v-1.2c0-2.6-3.6-4.8-8-4.8z"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="#inicio">Inicio</a>
+    <a href="#lugares-interes">Lugares de interés</a>
+    <a href="#gastronomia">Gastronomía</a>
+    <a href="#contacto">Contacto / Reservas</a>
+  </nav>
+
+  <!-- 1. INICIO (HERO) -->
+  <section class="hero" id="inicio" aria-label="Inicio y bienvenida a Vinces">
+    <div class="slide-stack" id="slideStack">
+      <!-- Slide 1: Malecón y Torre Eiffel de Vinces -->
+      <div class="slide active" data-index="0">
+        <div class="slide-photo" data-place-img="malecon"></div>
+        <div class="slide-tint"></div>
+        <h1 class="slide-title t1">
+          <span class="title-line">
+            <span class="title-word" style="transition-delay:0ms">MALECON</span>
+            <span class="title-word" style="transition-delay:90ms">DE</span>
+            <span class="title-word" style="transition-delay:180ms">VINCES</span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Slide 2: Humedal Abras de Mantequilla -->
+      <div class="slide" data-index="1">
+        <div class="slide-photo" data-place-img="humedal"></div>
+        <div class="slide-tint"></div>
+        <div class="slide-title t2" aria-hidden="true">
+          <span class="title-line">
+            <span class="title-word" style="transition-delay:0ms">ABRAS</span>
+            <span class="title-word" style="transition-delay:90ms">DE</span>
+          </span>
+          <span class="title-line">
+            <span class="title-word" style="transition-delay:180ms">MANTEQUILLA</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Slide 3: Paseo Fluvial Río Vinces -->
+      <div class="slide" data-index="2">
+        <div class="slide-photo" data-place-img="cacao"></div>
+        <div class="slide-tint"></div>
+        <div class="slide-title t3" aria-hidden="true">
+          <span class="title-line">
+            <span class="title-word" style="transition-delay:0ms">RIO</span>
+            <span class="title-word" style="transition-delay:110ms">VINCES</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Misty Wipe Band -->
+    <div class="mist-band" id="mistBand" aria-hidden="true"></div>
+
+    <!-- Volumetric Drifting Clouds -->
+    <div class="clouds-top" id="cloudsTop" aria-hidden="true"></div>
+    <div class="clouds-bottom" id="cloudsBottom" aria-hidden="true">
+      <div class="cloud-layer cloud-back"></div>
+      <div class="cloud-layer cloud-front"></div>
+    </div>
+
+    <!-- Bottom Peach Fade -->
+    <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+    <!-- Right Rail: Concentric Rings + Thumbnails + Caption -->
+    <div class="rail" id="rail">
+      <div class="ring" id="ringOuter" aria-hidden="true"></div>
+      <div class="ring" id="ringInner" aria-hidden="true"></div>
+
+      <button class="thumb-btn" data-slide="2" type="button" aria-label="Ver lugar de interés: Paseo Fluvial Río Vinces" data-place-thumb="cacao"></button>
+      <button class="thumb-btn" data-slide="1" type="button" aria-label="Ver lugar de interés: Humedal Abras de Mantequilla" data-place-thumb="humedal"></button>
+      <button class="thumb-btn active" data-slide="0" type="button" aria-label="Ver lugar de interés: Malecón y Torre Eiffel de Vinces" data-place-thumb="malecon"></button>
+
+      <div class="rail-connector" id="railConnector" aria-hidden="true"></div>
+      <div class="rail-caption" id="railCaption">
+        <div class="caption-text">
+          <h3 id="captionTitle">Descubre Vinces</h3>
+          <p id="captionDesc">Paseo ribereño, mirador emblemático y atardeceres del París Chiquito.</p>
+        </div>
+        <div class="caption-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 2. LUGARES DE INTERÉS -->
+    <section class="editorial-section first-after-hero alt-bg" id="lugares-interes" aria-labelledby="lugares-heading">
+      <span class="section-eyebrow">Atractivos turísticos</span>
+      <h2 id="lugares-heading" class="section-heading">Lugares de interés en Vinces</h2>
+      <p class="section-subtitle">
+        Recorre el encanto histórico y natural del <strong>París Chiquito</strong>: desde su icónica arquitectura junto al río hasta sus humedales llenos de biodiversidad y paseos fluviales.
+      </p>
+
+      <div class="attractions-grid">
+        <article class="attraction-card">
+          <div class="attraction-img-wrap">
+            <img data-place-src="malecon" alt="Malecón y Torre Eiffel de Vinces al atardecer" loading="lazy" />
+          </div>
+          <div class="attraction-body">
+            <h3>Malecón y Torre Eiffel de Vinces</h3>
+            <p>Paseo ribereño y mirador emblemático del París Chiquito, ideal para caminar junto al río Vinces, contemplar la réplica de la Torre Eiffel y disfrutar los atardeceres.</p>
+            <div class="attraction-meta">
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Ribera del Río Vinces</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Atardecer</span>
+            </div>
+            <div class="attraction-actions">
+              <button type="button" class="carousel-jump-btn" data-jump-slide="0">Ver en carrusel ↑</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="attraction-card">
+          <div class="attraction-img-wrap">
+            <img data-place-src="humedal" alt="Humedal Abras de Mantequilla en Vinces con espejo de agua y aves" loading="lazy" />
+          </div>
+          <div class="attraction-body">
+            <h3>Humedal Abras de Mantequilla</h3>
+            <p>Ecosistema de agua dulce reconocido como sitio Ramsar, hogar de aves migratorias, flora tropical y recorridos en canoa en plena calma natural.</p>
+            <div class="attraction-meta">
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Vía rural de Vinces</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Mañanas (7:00 – 11:00)</span>
+            </div>
+            <div class="attraction-actions">
+              <button type="button" class="carousel-jump-btn" data-jump-slide="1">Ver en carrusel ↑</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="attraction-card">
+          <div class="attraction-img-wrap">
+            <img data-place-src="cacao" alt="Paseo Fluvial Río Vinces y rutas cacaoteras" loading="lazy" />
+          </div>
+          <div class="attraction-body">
+            <h3>Paseo Fluvial Río Vinces</h3>
+            <p>Travesías fluviales entre haciendas de cacao fino de aroma, senderos verdes y tradición montubia donde se vive el proceso artesanal del chocolate y la vida junto al río.</p>
+            <div class="attraction-meta">
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Vía a Palestina</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Recorridos guiados</span>
+            </div>
+            <div class="attraction-actions">
+              <button type="button" class="carousel-jump-btn" data-jump-slide="2">Ver en carrusel ↑</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. GASTRONOMÍA -->
+    <section class="editorial-section" id="gastronomia" aria-labelledby="gastro-heading">
+      <span class="section-eyebrow">Sabores de Los Ríos</span>
+      <h2 id="gastro-heading" class="section-heading">Gastronomía típica de Vinces</h2>
+      <p class="section-subtitle">
+        La cocina vinceña refleja el alma montubia y la riqueza de sus ríos y fincas. Disfruta de recetas tradicionales preparadas con ingredientes frescos de la zona.
+      </p>
+
+      <div class="gastro-grid">
+        <article class="dish-card">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="Seco de gallina criolla servido con arroz amarillo y maduro frito" loading="lazy" />
+            <span class="dish-tag">Plato insignia</span>
+          </div>
+          <div class="dish-body">
+            <h3>Seco de gallina criolla</h3>
+            <p>Cocinado a fuego lento con chicha, hierbas aromáticas y achiote. Servido con arroz amarillo, aguacate y plátano maduro frito.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" alt="Bollón de verde con chicharrón típico del desayuno vinceño" loading="lazy" />
+            <span class="dish-tag">Desayuno típico</span>
+          </div>
+          <div class="dish-body">
+            <h3>Bollón de verde con chicharrón</h3>
+            <p>Bola de plátano verde majado con maní, rellena de chicharrón crocante o queso fresco, ideal para acompañar con café pasado.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Cazuela de pescado de río horneada en olla de barro" loading="lazy" />
+            <span class="dish-tag">Cocina de río</span>
+          </div>
+          <div class="dish-body">
+            <h3>Cazuela de pescado de río</h3>
+            <p>Cremosa preparación de verde rallado y pasta de maní horneada en olla de barro con pescado fresco del río Vinces y cilantro.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=700&q=80" alt="Chocolate artesanal elaborado con cacao fino de aroma de Vinces" loading="lazy" />
+            <span class="dish-tag">Postres</span>
+          </div>
+          <div class="dish-body">
+            <h3>Chocolate artesanal de cacao fino de aroma</h3>
+            <p>Tabletas, trufas y dulces elaborados directamente en las haciendas cacaoteras locales con cacao "Arriba" de exportación.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CONTACTO / RESERVAS -->
+    <section class="editorial-section alt-bg" id="contacto" aria-labelledby="contacto-heading">
+      <span class="section-eyebrow">Planifica tu viaje</span>
+      <h2 id="contacto-heading" class="section-heading">Contacto / Reservas</h2>
+      <p class="section-subtitle">
+        ¿Deseas información turística, coordinar un recorrido por las haciendas o consultar disponibilidad de hospedaje? Escríbenos y te responderemos con gusto.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Información turística</h3>
+          <p>Nuestro punto de orientación te ayuda a organizar tu visita a Vinces, Los Ríos, desde paseos por el humedal hasta reservas en quintas frente al río.</p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Ubicación</strong>
+                <span>Malecón Eloy Alfaro, Vinces, Provincia de Los Ríos, Ecuador</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>Teléfono / WhatsApp</strong>
+                <span>+593 5 279 0000 · +593 99 000 0000</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Correo electrónico</strong>
+                <span>turismo@vincestravel.ec</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <strong>Horario de atención</strong>
+                <span>Lunes a domingo, 08:30 – 18:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-note">
+            <strong>¿Viajas en grupo o buscas una ruta personalizada?</strong> Indícanos tus fechas tentativas y número de visitantes en tu mensaje para coordinar tu visita.
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cName">Nombre completo</label>
+              <input class="form-control" type="text" id="cName" placeholder="Ej. Ana María Torres" required />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Correo electrónico</label>
+              <input class="form-control" type="email" id="cEmail" placeholder="correo@ejemplo.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cTopic">Tipo de consulta</label>
+            <select class="form-control" id="cTopic">
+              <option value="lugares">Recorridos por lugares de interés</option>
+              <option value="gastronomia">Rutas gastronómicas y cacao</option>
+              <option value="reservas">Coordinación de visitas y reservas</option>
+              <option value="general">Información general</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cMessage">Mensaje</label>
+            <textarea class="form-control" id="cMessage" placeholder="Cuéntanos tus fechas tentativas, número de personas o cualquier pregunta sobre Vinces..." required></textarea>
+          </div>
+
+          <button class="form-submit" type="submit">Enviar consulta</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">Vinces Travel</span>
+    <span>Malecón Eloy Alfaro · Vinces, Los Ríos, Ecuador · "París Chiquito"</span>
+    <span>© 2026 Vinces Travel</span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Safe SVG fallback for any broken external image
+      const FALLBACK_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7d9c6"/><stop offset="100%" stop-color="#d4b3a7"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5c5156" font-family="sans-serif" font-size="28" font-weight="600">Vinces, Ecuador</text></svg>`
+      );
+
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => {
+          if (img.src !== FALLBACK_SVG) img.src = FALLBACK_SVG;
+        });
+      });
+
+      // ========== DATA ==========
+      const makePlaceFallback = (label, c1, c2) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#bg)"/><circle cx="1280" cy="260" r="240" fill="rgba(255,235,215,0.35)"/><path d="M0 740 Q420 630 820 720 T1600 690 L1600 1000 L0 1000 Z" fill="rgba(52,36,42,0.28)"/><text x="90" y="885" fill="#ffffff" font-family="sans-serif" font-size="56" font-weight="700" opacity="0.9">${label}</text></svg>`
+      );
+
+      const PLACES_MEDIA = {
+        malecon: {
+          src: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=85',
+          fallback: makePlaceFallback('Malecón de Vinces · Torre', '#c97b63', '#6e4756')
+        },
+        humedal: {
+          src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85',
+          fallback: makePlaceFallback('Abras de Mantequilla', '#6e8f78', '#3c5a57')
+        },
+        cacao: {
+          src: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1800&q=85',
+          fallback: makePlaceFallback('Paseo Fluvial Río Vinces', '#b97a56', '#5b3b34')
+        }
+      };
+
+      // Hydrate carousel slides, right-rail thumbnails, and Lugares de interés cards from the same source
+      document.querySelectorAll('[data-place-img]').forEach(el => {
+        const key = el.dataset.placeImg;
+        const media = PLACES_MEDIA[key];
+        if (!media) return;
+        el.style.backgroundImage = `url("${media.src}"), url("${media.fallback}")`;
+      });
+
+      document.querySelectorAll('[data-place-thumb]').forEach(el => {
+        const key = el.dataset.placeThumb;
+        const media = PLACES_MEDIA[key];
+        if (!media) return;
+        el.style.backgroundImage = `url("${media.src}"), url("${media.fallback}")`;
+      });
+
+      document.querySelectorAll('[data-place-src]').forEach(img => {
+        const key = img.dataset.placeSrc;
+        const media = PLACES_MEDIA[key];
+        if (!media) return;
+        img.src = media.src;
+        img.addEventListener('error', () => {
+          if (img.src !== media.fallback) img.src = media.fallback;
+        }, { once: true });
+      });
+
+      const SLIDE_CAPTIONS = [
+        {
+          title: 'Descubre Vinces',
+          desc: 'Paseo ribereño, mirador emblemático y atardeceres del París Chiquito.'
+        },
+        {
+          title: 'Humedal Ramsar',
+          desc: 'Ecosistema de agua dulce, aves migratorias y recorridos en canoa.'
+        },
+        {
+          title: 'Paseo Fluvial',
+          desc: 'Travesías por el río Vinces, haciendas de cacao y tradición montubia.'
+        }
+      ];
+
+      // ========== CUSTOM CURSOR ==========
+      if (window.location.search.includes('rec')) {
+        document.body.classList.add('rec-mode');
+      }
+      const cursor = document.getElementById('cursor');
+      if (cursor) {
+        document.addEventListener('pointermove', (e) => {
+          cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        });
+        document.addEventListener('pointerdown', () => cursor.classList.add('down'));
+        document.addEventListener('pointerup', () => cursor.classList.remove('down'));
+        document.addEventListener('pointerover', (e) => {
+          if (e.target.closest('a, button, .thumb-btn, .s-field, .attraction-card, .dish-card')) {
+            cursor.classList.add('hover');
+          }
+        });
+        document.addEventListener('pointerout', (e) => {
+          if (e.target.closest('a, button, .thumb-btn, .attraction-card, .dish-card')) {
+            cursor.classList.remove('hover');
+          }
+        });
+      }
+
+      // ========== MOBILE MENU ==========
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (menuToggleBtn && mobileMenu) {
+        menuToggleBtn.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.toggle('open');
+          menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuToggleBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // ========== HERO RAIL LAYOUT & MISTY WIPE ==========
+      const hero = document.getElementById('inicio');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const thumbs = Array.from(document.querySelectorAll('.thumb-btn'));
+      const ringInner = document.getElementById('ringInner');
+      const ringOuter = document.getElementById('ringOuter');
+      const connector = document.getElementById('railConnector');
+      const caption = document.getElementById('railCaption');
+      const captionTitle = document.getElementById('captionTitle');
+      const captionDesc = document.getElementById('captionDesc');
+      const mistBand = document.getElementById('mistBand');
+
+      let currentSlide = 0;
+      let wipeRafId = null;
+      let autoTimer = null;
+      let kenStart = performance.now();
+      let pointerX = 0, pointerY = 0;
+
+      function layoutRail(activeIdx) {
+        if (!hero) return;
+        const vw = window.innerWidth;
+        const vh = hero.offsetHeight;
+        const activeSize = Math.max(84, Math.min(180, vw * 0.105));
+        const inactiveSize = Math.max(44, Math.min(86, vw * 0.05));
+        const gap = Math.max(8, vw * 0.009);
+        const centerX = vw * 0.855;
+        let y = 74 + vh * 0.08;
+
+        let activeCenterY = y;
+        thumbs.forEach(btn => {
+          const sIdx = Number(btn.dataset.slide);
+          const isAct = sIdx === activeIdx;
+          const size = isAct ? activeSize : inactiveSize;
+          btn.style.width = `${size}px`;
+          btn.style.height = `${size}px`;
+          btn.style.left = `${centerX - size / 2}px`;
+          btn.style.top = `${y}px`;
+          btn.classList.toggle('active', isAct);
+          if (isAct) activeCenterY = y + size / 2;
+          y += size + gap;
+        });
+
+        const rIn = activeSize / 2 + vw * 0.048;
+        const rOut = activeSize / 2 + vw * 0.102;
+        ringInner.style.width = ringInner.style.height = `${rIn * 2}px`;
+        ringInner.style.left = `${centerX - rIn}px`;
+        ringInner.style.top = `${activeCenterY - rIn}px`;
+
+        ringOuter.style.width = ringOuter.style.height = `${rOut * 2}px`;
+        ringOuter.style.left = `${centerX - rOut}px`;
+        ringOuter.style.top = `${activeCenterY - rOut}px`;
+
+        const connW = Math.max(36, vw * 0.044);
+        const connRight = centerX - activeSize / 2 - vw * 0.008;
+        const connLeft = connRight - connW;
+        connector.style.width = `${connW}px`;
+        connector.style.left = `${connLeft}px`;
+        connector.style.top = `${activeCenterY - 1.5}px`;
+
+        const capW = caption.offsetWidth || 260;
+        caption.style.left = `${Math.max(16, connLeft - capW - 18)}px`;
+        caption.style.top = `${activeCenterY - (caption.offsetHeight || 100) / 2}px`;
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function cleanupSlidesAfterWipe(keepIdx) {
+        slides.forEach((s, idx) => {
+          s.classList.remove('incoming', 'wipe-clip');
+          s.style.webkitMaskImage = '';
+          s.style.maskImage = '';
+          s.style.clipPath = '';
+          s.style.removeProperty('--wipe-clip');
+          if (idx === keepIdx) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+            const p = s.querySelector('.slide-photo');
+            if (p) p.style.transform = 'scale(1.04) translate3d(0,0,0)';
+          }
+        });
+        mistBand.style.opacity = '0';
+      }
+
+      function goToSlide(targetIdx) {
+        if (targetIdx === currentSlide || !slides[targetIdx]) return;
+        clearInterval(autoTimer);
+        if (wipeRafId) cancelAnimationFrame(wipeRafId);
+
+        const prevIdx = currentSlide;
+        const outSlide = slides[prevIdx];
+        const inSlide = slides[targetIdx];
+        const outPhoto = outSlide.querySelector('.slide-photo');
+        const inPhoto = inSlide.querySelector('.slide-photo');
+
+        // Ensure previous wipe state is cleaned before starting new wipe
+        cleanupSlidesAfterWipe(prevIdx);
+        inSlide.classList.add('incoming', 'wipe-clip');
+        connector.classList.remove('show');
+        caption.classList.remove('show');
+        layoutRail(targetIdx);
+
+        const start = performance.now();
+        const duration = 1250;
+        let captionUpdated = false;
+
+        function step(now) {
+          const raw = Math.min(1, (now - start) / duration);
+          const p = easeInOutCubic(raw);
+
+          if (!captionUpdated && raw >= 0.45) {
+            captionUpdated = true;
+            captionTitle.textContent = SLIDE_CAPTIONS[targetIdx].title;
+            captionDesc.textContent = SLIDE_CAPTIONS[targetIdx].desc;
+            layoutRail(targetIdx);
+            connector.classList.add('show');
+            caption.classList.add('show');
+          }
+
+          const solidStop = Math.max(0, p * 135 - 35);
+          const midStop = Math.max(0, p * 135 - 17.5);
+          const clearStop = Math.min(135, p * 135);
+          const mask = `linear-gradient(to left, #000 ${solidStop}%, rgba(0,0,0,.62) ${midStop}%, transparent ${clearStop}%)`;
+          inSlide.style.webkitMaskImage = mask;
+          inSlide.style.maskImage = mask;
+
+          // Parallel clip-path wipe fallback for guaranteed visual animation
+          const leftInset = Math.max(0, (1 - p) * 100);
+          inSlide.style.setProperty('--wipe-clip', `inset(0 0 0 ${leftInset}%)`);
+
+          if (inPhoto) {
+            inPhoto.style.transform = `scale(${1.12 - 0.08 * p}) translate3d(${(1 - p) * 2.4}%, 0, 0)`;
+          }
+          if (outPhoto) {
+            outPhoto.style.transform = `scale(${1.04 + 0.05 * p}) translate3d(${-p * 2.2}%, 0, 0)`;
+          }
+
+          const vw = window.innerWidth;
+          mistBand.style.left = `${vw * (1 - p) - vw * 0.17}px`;
+          mistBand.style.opacity = `${Math.sin(Math.PI * raw) * 0.95}`;
+
+          if (raw < 1) {
+            wipeRafId = requestAnimationFrame(step);
+          } else {
+            wipeRafId = null;
+            currentSlide = targetIdx;
+            cleanupSlidesAfterWipe(targetIdx);
+            if (!captionUpdated) {
+              captionTitle.textContent = SLIDE_CAPTIONS[targetIdx].title;
+              captionDesc.textContent = SLIDE_CAPTIONS[targetIdx].desc;
+              layoutRail(targetIdx);
+              connector.classList.add('show');
+              caption.classList.add('show');
+            }
+            kenStart = performance.now();
+            startAutoAdvance();
+          }
+        }
+
+        wipeRafId = requestAnimationFrame(step);
+      }
+
+      thumbs.forEach(btn => {
+        btn.addEventListener('click', () => goToSlide(Number(btn.dataset.slide)));
+      });
+
+      document.querySelectorAll('[data-jump-slide]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.jumpSlide);
+          document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => {
+            if (idx !== currentSlide) goToSlide(idx);
+          }, 260);
+        });
+      });
+
+      function startAutoAdvance() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(() => {
+          goToSlide((currentSlide + 1) % slides.length);
+        }, 4800);
+      }
+
+      // Slow Ken Burns + pointer parallax
+      hero.addEventListener('pointermove', (e) => {
+        pointerX = (e.clientX / window.innerWidth - 0.5) * 1.2;
+        pointerY = (e.clientY / window.innerHeight - 0.5) * 1.0;
+      });
+
+      function animateKenBurns(now) {
+        if (!wipeRafId && slides[currentSlide]) {
+          const elapsed = Math.min(12, (now - kenStart) / 1000);
+          const scale = 1.04 + elapsed * 0.0045;
+          const activePhoto = slides[currentSlide].querySelector('.slide-photo');
+          if (activePhoto) {
+            activePhoto.style.transform = `scale(${scale}) translate3d(${-pointerX}%, ${-pointerY}%, 0)`;
+          }
+        }
+        requestAnimationFrame(animateKenBurns);
+      }
+      requestAnimationFrame(animateKenBurns);
+
+      // Immediate intro trigger with safe timeouts
+      layoutRail(0);
+      requestAnimationFrame(() => {
+        hero.classList.add('intro-ready');
+      });
+      setTimeout(() => {
+        connector.classList.add('show');
+        caption.classList.add('show');
+        layoutRail(0);
+      }, 650);
+      startAutoAdvance();
+
+      window.addEventListener('resize', () => layoutRail(currentSlide));
+
+      // Scroll Choreography & Navbar Solid State
+      const navbar = document.getElementById('navbar');
+      const slideStack = document.getElementById('slideStack');
+      const cloudsBottom = document.getElementById('cloudsBottom');
+      const cloudsTop = document.getElementById('cloudsTop');
+      const rail = document.getElementById('rail');
+
+      window.addEventListener('scroll', () => {
+        const sy = window.scrollY;
+        const vh = window.innerHeight;
+        navbar.classList.toggle('solid', sy > vh * 0.3);
+        slideStack.style.transform = `translate3d(0, ${sy * 0.42}px, 0)`;
+        cloudsBottom.style.transform = `translate3d(0, ${-sy * 0.38}px, 0) scale(${1 + (0.35 * sy) / vh})`;
+        cloudsTop.style.opacity = `${Math.min(1, sy / (vh * 0.45))}`;
+        cloudsTop.style.transform = `translate3d(0, ${-sy * 0.15}px, 0)`;
+        rail.style.transform = `translate3d(0, ${sy * 0.2}px, 0)`;
+        rail.style.opacity = `${Math.max(0, 1 - sy / (vh * 0.5))}`;
+      }, { passive: true });
+
+      document.getElementById('logoBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ========== CONTACT FORM VALIDATION ==========
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const topic = document.getElementById('cTopic').selectedOptions[0]?.textContent || 'Consulta';
+        const message = document.getElementById('cMessage').value.trim();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        formFeedback.classList.remove('ok', 'err', 'show');
+        if (!name || !emailOk || !message) {
+          formFeedback.textContent = 'Por favor completa tu nombre, un correo electrónico válido y tu mensaje.';
+          formFeedback.classList.add('err', 'show');
+          return;
+        }
+
+        formFeedback.textContent = `¡Gracias, ${name}! Tu consulta sobre "${topic}" ha sido enviada. Te responderemos a ${email}.`;
+        formFeedback.classList.add('ok', 'show');
+        contactForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
+```
